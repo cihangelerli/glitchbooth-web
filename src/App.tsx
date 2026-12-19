@@ -289,6 +289,10 @@ export default function App() {
     navigateToPath("/archive");
   };
 
+  const handleViewEvents = () => {
+    navigateToPath("/events");
+  }
+
   const handleSelectImageAndInspect = useCallback(
     (img: GalleryImage) => navigateTo("details", `/p/${img.id}`, img),
     [navigateTo],
@@ -526,6 +530,7 @@ export default function App() {
                       <Hero
                         onLearnMoreClick={handleLearnMore}
                         onViewArchiveClick={handleViewArchive}
+                        onViewEventsClick={handleViewEvents}
                         onRandomizeClick={handleRandomizeImages}
                         onClose={() => setIsHeroVisible(false)}
                       />

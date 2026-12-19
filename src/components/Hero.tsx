@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 interface HeroProps {
   onLearnMoreClick: () => void;
   onViewArchiveClick: () => void;
+  onViewEventsClick: () => void; // Optional prop for viewing events
   onRandomizeClick: () => void;
   onClose: () => void; // Added to contract
 }
@@ -12,6 +13,7 @@ interface HeroProps {
 export default function Hero({
   onLearnMoreClick,
   onViewArchiveClick,
+  onViewEventsClick,
   onRandomizeClick,
   onClose,
 }: HeroProps) {
@@ -27,17 +29,19 @@ export default function Hero({
 
   useEffect(() => {
     const glitches = [
+      "G_ITCH BOOTH",
+      "GL_TCH BOOTH",
       "GLITCH BOOTH",
       "GL1TCH B00TH",
       "GLITCH BOOTH",
       "GLI_CH BOOTH",
-      "GLITCH BOOTH",
+      "GLIT_H BOOTH",
       "GLITCH B00TH_",
       "GLITCH BOOTH",
       "G_ITCH BOOTH",
     ];
     const triggerGlitch = () => {
-      const duration = Math.floor(Math.random() * 200) + 50;
+      const duration = Math.floor(Math.random() * 50) + 50;
       const index = Math.floor(Math.random() * glitches.length);
       setGlitchTitle(glitches[index]);
       setTimeout(() => {
@@ -107,6 +111,7 @@ export default function Hero({
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
+          {/* <button
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -116,6 +121,17 @@ export default function Hero({
             style={{ borderRadius: "0px" }}
           >
             LEARN_MORE
+          </button> */}
+
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onViewEventsClick();
+            }}
+            className="w-full bg-[#00ff41] text-black font-mono font-bold text-xs tracking-widest py-3 border-2 border-[#00ff41] hover:bg-black hover:text-[#00ff41] hover:shadow-[0_0_15px_#00ff41] duration-300 transition-all cursor-pointer"
+            style={{ borderRadius: "0px" }}
+          >
+            VIEW_EVENTS
           </button>
 
           <button
